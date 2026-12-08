@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 const depth = Array.from({ length: 14 }, (_, i) => {
   const d = i + 1;
   const l = 0.55 - i * 0.025;
-  return `${d}px ${d}px 0 oklch(${l} 0.2 265)`;
+  return `${d}px ${d}px 0 oklch(${l} 0.2 350)`;
 }).join(", ");
 
 function Index() {
@@ -35,9 +35,9 @@ function Index() {
         onPointerUp={() => setDrag(false)}
         className="absolute left-1/2 top-1/2 select-none text-[22vw] font-black leading-none tracking-tight text-primary"
         style={{
-          transform: `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px)) perspective(800px) rotateX(${drag ? 8 : 15}deg) rotateY(-12deg) scale(${drag ? 1.05 : 1})`,
+          transform: `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px)) scale(${drag ? 1.05 : 1})`,
           textShadow: `${depth}, 20px 30px 40px oklch(0 0 0 / 0.3)`,
-          color: "oklch(0.65 0.22 265)",
+          color: "oklch(0.75 0.22 350)",
           cursor: drag ? "grabbing" : "grab",
           transition: drag ? "none" : "transform 0.2s",
         }}
